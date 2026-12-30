@@ -1,39 +1,22 @@
 # AI 에이전트 규칙
 
-8주 CS 기술면접 스터디의 학습 주차는 W01–W08입니다. 범위와 과제 분석 기준은 [커리큘럼](curriculum/CS-8-WEEKS.md)을 따릅니다.
-
-이 레포에서 작업하는 모든 AI 에이전트는 아래 규칙을 **반드시** 지킵니다. 세부 절차의 기준은 [CONTRIBUTING.md](CONTRIBUTING.md)이며, 작업 전에 읽습니다. 요청이 규칙과 충돌하면 작업하기 전에 알리고 확인받습니다.
+작업 전에 `git status`를 확인하고 사용자 변경을 덮어쓰지 않습니다.
 
 ## 파일
 
-- 학습 노트는 `notes/{github-id}/Wxx.md`에 [notes/TEMPLATE.md](notes/TEMPLATE.md) 형식으로 작성합니다. 항목을 임의로 늘리지 않습니다.
-- 실습 코드는 `practice/{github-id}/`에 둡니다.
-- 현재 사용자의 `{github-id}` 폴더만 수정합니다. ID를 모르면 추측하지 말고 묻습니다.
-- `curriculum/`, `README.md`, `CONTRIBUTING.md`, 템플릿, 이 파일은 스터디장이 요청한 경우에만 수정합니다.
-- 작업 전 `git status`를 확인하고, 사용자가 직접 고친 내용을 덮어쓰지 않습니다.
+- 주차별 Markdown이 하나면 `notes/{github-id}/Wxx.md`, 여러 개면 `notes/{github-id}/Wxx/` 아래에 둡니다. 한 주차에는 한 가지 구조를 사용합니다. `{github-id}`는 작성자의 실제 GitHub ID이며 `Wxx`는 `W01`부터 `W09`까지 해당 주차 번호입니다. GitHub ID를 모르면 추측하지 말고 묻습니다.
+- 파일 내용은 자유 형식입니다. 블로그에 정리했다면 Markdown에 글 링크만 적어도 됩니다. [노트 예시](notes/TEMPLATE.md)는 선택입니다.
+- 커리큘럼, README, 운영 규칙, 템플릿, 이 파일 등 공통 파일은 스터디장이 요청한 경우에만 수정합니다.
 
-## 학습 지원
+## Git과 GitHub
 
-- 문서는 한국어로, 면접에서 빠르게 찾아볼 수 있게 짧게 씁니다.
-- "내 답변"과 "이해도"는 학습자의 것입니다. 요청 없이 대신 채우지 않습니다.
-- 확인하지 않은 설명에는 `미검증`을 표시합니다. 참고 자료와 링크를 지어내지 않습니다.
-- DBMS·언어·버전에 따라 다른 내용은 대상을 밝힙니다.
-- 필수(Core)와 개인 심화(Extra)는 해당 주차의 `curriculum/CS-Wxx-*.md`를 따릅니다. 학생의 과제 내용과 실험 결과를 추측하여 채우지 말고, 관찰 결과와 가설을 구분합니다. 대표 질문은 WeareSoft와 gyoogle에서 선별하며, 기업 기출과 연습용 꼬리 질문을 구분합니다.
+- 커밋, push, PR 생성과 병합은 사용자가 요청했을 때만 실행합니다. 학습 커밋은 개인 포크의 `main`에 올리고, 개인 포크의 `main`에서 원본 저장소의 `main`으로 주차별 PR 하나를 제출합니다.
+- 학습 커밋 직전에 `git diff --cached --name-status`로 스테이징된 파일 경로를 확인합니다. 본인의 해당 주차에 허용된 `Wxx.md` 또는 `Wxx/` 아래의 Markdown 경로만 변경할 수 있습니다. 스테이징된 결과가 폴더 구조 규칙에 맞지 않으면 바로잡기 전까지 커밋하지 않습니다.
+- 다음 주차의 학습 커밋을 만들기 전에, 이전 PR이 병합된 원본 저장소의 최신 `main`을 개인 포크의 로컬 `main`에 반드시 pull합니다. 원본 원격 이름이 `upstream`이면 `git pull --no-rebase upstream main`을 사용합니다.
+- 학습 커밋과 머지 커밋의 제목은 모두 `[Wxx] {README 표의 주제}`로 작성합니다. 주제 칸의 문구를 그대로 사용하고 대괄호 뒤에는 공백 하나를 둡니다. 예시 `[W01] 컴퓨터구조 — CPU·메모리·데이터 표현`.
+- PR 제목은 `[Wxx][GitHub ID] 학습 주제`로 작성합니다. 본문에는 학습 자료 위치 또는 블로그 링크를 포함합니다.
+- 스터디 운영에 GitHub Issue와 PR 리뷰·승인 절차를 사용하지 않습니다. PR에 이슈 연결이나 리뷰어 지정을 요구하지 않습니다.
 
-## Git·GitHub
+## 공유 금지 자료
 
-- 커밋, push, PR·Issue 생성과 병합은 사용자가 요청할 때만 합니다.
-- `main`에 학습 내용을 직접 커밋하지 않습니다.
-- 학습 브랜치: `study/w{주차}-{github-id}-{topic}` (한 사람당 주차별 브랜치 1개, PR 1개)
-- 공통 변경 브랜치: `chore/...`, `docs/...`, `fix/...`
-- 커밋: `type(scope): 변경 내용 (Wxx)`
-  - type: `docs`, `feat`, `test`, `fix`, `refactor`, `chore`
-  - scope: `architecture`, `os`, `db`, `network`, `security`
-  - 주차와 무관한 공통 변경은 scope와 `(Wxx)`를 생략할 수 있습니다.
-- PR 제목: `[Wxx][GitHub ID] 학습 주제`, 본문은 [PR 템플릿](.github/pull_request_template.md)
-- Weekly Issue는 `Refs #번호`로 연결합니다. `Fixes`·`Closes`는 쓰지 않습니다.
-- 해결되지 않은 개념 오류가 있으면 `needs-factcheck`로 표시합니다.
-
-## 금지
-
-- 비공개 정보, 비밀번호·토큰, 회사 내부 코드·무단 공유 학교 과제 원문을 파일·커밋·PR·Issue에 넣지 않습니다.
+비공개 정보, 개인정보, 비밀번호·토큰, 회사 내부 코드, 무단 공유 학교 과제 원문을 학습 자료와 GitHub에 올리지 않습니다.
